@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keviibabeee 💖</title>
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #FFD6E0, #E6C9FF, #FFD700);
+        color: #fff;
+        text-align: center;
+        padding: 5vw;
+        box-sizing: border-box;
+    }
+
+    h1 {
+        font-size: 6vw;
+        margin-bottom: 3vw;
+        text-shadow: 2px 2px #FF69B4;
+        animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+        from { text-shadow: 2px 2px #FF69B4; }
+        to { text-shadow: 2px 2px #FF1493; }
+    }
+
+    .hearts {
+        font-size: 5vw;
+        animation: heartbeat 1s infinite;
+        margin-bottom: 3vw;
+    }
+
+    @keyframes heartbeat {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.3); }
+        100% { transform: scale(1); }
+    }
+
+    .envelope {
+        width: 150px;
+        height: 100px;
+        background-color: #FF1493;
+        margin: 0 auto 3vw auto;
+        border-radius: 10px;
+        position: relative;
+        cursor: pointer;
+        box-shadow: 0 0 15px #FF69B4;
+        transition: all 0.3s ease;
+    }
+
+    .envelope::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        border-left: 75px solid transparent;
+        border-right: 75px solid transparent;
+        border-bottom: 50px solid #FF1493;
+    }
+
+    .envelope:hover {
+        transform: scale(1.05);
+    }
+
+    .surpriseContent {
+        display: none;
+        margin-top: 3vw;
+    }
+
+    .surpriseContent img {
+        width: 80%;
+        max-width: 300px;
+        height: auto;
+        border-radius: 5vw;
+        box-shadow: 0 0 15px #FF69B4;
+        margin-bottom: 3vw;
+    }
+
+    .message {
+        font-size: 4vw;
+        background-color: rgba(255, 20, 147, 0.3);
+        border-radius: 3vw;
+        padding: 4vw;
+        white-space: pre-line;
+        margin-bottom: 3vw;
+    }
+
+    .button {
+        padding: 3vw 6vw;
+        background-color: #FF1493;
+        border: none;
+        border-radius: 2vw;
+        font-size: 4vw;
+        color: #fff;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 3vw;
+    }
+
+    .button:hover {
+        background-color: #FF69B4;
+        transform: scale(1.1);
+    }
+
+</style>
+</head>
+<body>
+    <h1>Happy 1 Month, Babe! 💖</h1>
+    <p class="hearts">❤️💞😘</p>
+
+    <!-- Envelope -->
+    <div class="envelope" onclick="openEnvelope()"></div>
+
+    <!-- Surprise content -->
+    <div class="surpriseContent" id="surpriseContent">
+        <img src="yourp.jpg" alt="Us together">
+        <div class="message" id="surpriseMessage"></div>
+        <button class="button" onclick="showNextMessage()">Next 💌</button>
+    </div>
+
+    <script>
+        const messages = [
+            "Babe, I love you sooo much 😭💗\nEvery message from you makes me blush 🥰\nYou’re my favorite person in the world ❤️",
+            "Sometimes I imagine stealing a kiss from you 😏💋\nI can’t wait for that day to come 🥺💞",
+            "Even online, you make my heart race 😳💖\nYou’re my one and only, forever 💗",
+            "Remember all the silly things we laughed at? 🥰\nI treasure every single moment with you ❤️",
+            "Happy first monthsary, love 😭💖\nI wish I could hug you and never let go 💞",
+            "P.S. You make me weak in the knees 😘\nCan’t wait to kiss you someday 😏💗"
+        ];
+
+        let currentIndex = 0;
+
+        function openEnvelope() {
+            document.querySelector('.envelope').style.display = 'none';
+            document.getElementById('surpriseContent').style.display = 'block';
+            document.getElementById('surpriseMessage').textContent = messages[0];
+            currentIndex = 1;
+        }
+
+        function showNextMessage() {
+            if (currentIndex < messages.length) {
+                document.getElementById('surpriseMessage').textContent = messages[currentIndex];
+                currentIndex++;
+            } else {
+                document.getElementById('surpriseMessage').textContent = "MWAHHH! 💖 Love you forever 😘";
+                document.querySelector('button').style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>    
